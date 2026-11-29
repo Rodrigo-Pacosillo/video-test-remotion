@@ -1,0 +1,57 @@
+name: Render video horizontal
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-video
+  cancel-in-progress: false
+
+jobs:
+  render:
+    name: Render video-completo 16:9
+    runs-on: ubuntu-24.04
+    timeout-minutes: 350
+    steps:
+      - name: Descargar código
+        uses: actions/checkout@v4
+
+      - name: Configurar Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar librerías de Chrome Headless
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y \
+            libnss3 libdbus-1-3 libatk1.0-0 libasound2t64 \
+            libxrandr2 libxkbcommon-dev libxfixes3 libxcomposite1 \
+            libxdamage1 libgbm-dev libcups2 libcairo2 libpango-1.0-0 \
+            libatk-bridge2.0-0
+
+      - name: Instalar dependencias
+        run: npm ci
+
+      - name: Comprobar tipos y lint
+        run: npm run lint
+
+      - name: Renderizar MP4
+        run: npm run render:long -- video-completo
+
+      - name: Mostrar resultado
+        run: ls -lh out/video-completo-16x9.mp4 out/video-completo-chapters.txt
+
+      - name: Subir video
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-completo-16x9
+          path: |
+            out/video-completo-16x9.mp4
+            out/video-completo-chapters.txt
+          if-no-files-found: error
+          retention-days: 7
