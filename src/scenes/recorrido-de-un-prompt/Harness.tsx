@@ -5,6 +5,7 @@ import {BoundaryTemplate, CycleTemplate, ToolBeltTemplate, TreeTemplate} from ".
 import {clampBoth} from "../../components/ui";
 import {useLayout} from "../../layout";
 import {theme} from "../../theme";
+import harnesses from "../../../data/recorrido-de-un-prompt/fixtures/harnesses.json";
 
 const BoundaryBeat: FC = () => (
   <BoundaryTemplate
@@ -14,16 +15,23 @@ const BoundaryBeat: FC = () => (
   />
 );
 
-const ToolBeltBeat: FC = () => (
-  <ToolBeltTemplate
-    center={{id: "harness", label: "harness", icon: "loop"}}
-    tools={[
-      {id: "leer", label: "leer", icon: "eye"},
-      {id: "editar", label: "editar", icon: "pencil"},
-      {id: "ejecutar", label: "ejecutar", icon: "terminal"},
-    ]}
-  />
-);
+const ToolBeltBeat: FC = () => {
+  const frame = useCurrentFrame();
+  // La voz nombra cada herramienta: leer 24,6 s · editar 25,2 s · ejecutar 25,7 s.
+  const activeTool = frame < 64 ? null : frame < 82 ? "leer" : frame < 97 ? "editar" : "ejecutar";
+
+  return (
+    <ToolBeltTemplate
+      brands={harnesses}
+      activeTool={activeTool}
+      tools={[
+        {id: "leer", label: "leer", icon: "eye"},
+        {id: "editar", label: "editar", icon: "pencil"},
+        {id: "ejecutar", label: "ejecutar", icon: "terminal"},
+      ]}
+    />
+  );
+};
 
 const LoopBeat: FC = () => {
   const frame = useCurrentFrame();
@@ -62,8 +70,8 @@ const PermissionBeat: FC = () => {
       command="git push --force"
       clicked={frame > 62}
       press={press}
-      cursorX={orientation === "portrait" ? 77 : 63}
-      cursorY={orientation === "portrait" ? 62 : 54}
+      cursorX={orientation === "portrait" ? 86.5 : 63}
+      cursorY={orientation === "portrait" ? 64 : 54}
     />
   );
 };

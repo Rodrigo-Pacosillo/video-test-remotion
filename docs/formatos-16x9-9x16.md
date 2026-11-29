@@ -56,7 +56,7 @@ Si un cambio solo tiene sentido en un formato, se documenta como override de ori
 | `LogoGrid` | 6 logos, 3 columnas | 4 logos, 2 columnas | Logos 16u; nombres solo si caben |
 | `Window` | Código, terminal, diff, árbol | Igual | **No** usar para prompt, contexto, reglas, permiso o plugin |
 | `Boundary` | 130u, pila modelo→harness→proyecto | **72u**, misma pila | Barrera roja entre harness y proyecto |
-| `ToolBelt` | Harness 60u; herramientas de 36u en fila | Harness y herramientas de **72u** en columna | Distinto de `Hub` |
+| `ToolBelt` | 4 marcas + herramientas de 36u en fila | 4 marcas en **2×2** + herramientas de **72u** en columna | Distinto de `Hub`; las herramientas se encienden con la voz |
 | `Tree` | Raíz 110u; hijos 100u | Raíz **72u**; hijos **64u** | Tronco ortogonal; ramas al borde |
 | `Stack` | 3 tarjetas de 30u en fila | 3 tarjetas de **72u** en columna | Cámara horizontal sobre la fila |
 | `Cycle` | Radio hasta 30% del contenido | Radio máximo **30%** | El anillo sigue al 90% del mínimo |
@@ -65,14 +65,14 @@ Si un cambio solo tiene sentido en un formato, se documenta como override de ori
 
 ## 5. Errores concretos ya corregidos
 
-| Momento | Síntoma | Causa | Corrección |
-|---|---|---|---|
-| **4 s** | El final del prompt se cortaba en vertical | Texto a 3.4u en un ancho útil de 74u | Texto a **3u** en vertical |
-| **18 s** | Borde derecho de `Boundary` cortado | Tarjetas de 78u | **72u** |
-| **22 s** | Borde de `ToolBelt` cortado | Centro y herramientas de 78u | **72u** |
-| **31 s** | “verificar” y “planear” cortados; árbol con etiquetas truncadas | Radio del ciclo ~40%; tarjetas demasiado anchas | Radio máximo **30%**; raíz 72u, hijos 64u, tronco ortogonal |
-| **35 s** | Diálogo cortado y primer frame casi vacío | 82u y `Stage` empezando en opacidad 0 | **72u** y entrada `0.65 + 0.35 * spring` |
-| **44 s** | Tarjetas de `Stack` cortadas | 78u | **72u** |
+| Síntoma | Causa | Corrección |
+|---|---|---|
+| El final del prompt se cortaba en vertical | Texto a 3.4u en un ancho útil de 74u | Texto a **3u** en vertical |
+| Borde derecho de `Boundary` cortado | Tarjetas de 78u | **72u** |
+| Borde de `ToolBelt` cortado | Centro y herramientas de 78u | **72u** |
+| “verificar” y “planear” cortados; árbol con etiquetas truncadas | Radio del ciclo ~40%; tarjetas demasiado anchas | Radio máximo **30%**; raíz 72u, hijos 64u, tronco ortogonal |
+| Diálogo cortado y primer frame casi vacío | 82u y `Stage` empezando en opacidad 0 | **72u** y entrada `0.65 + 0.35 * spring` |
+| Tarjetas de `Stack` cortadas | 78u | **72u** |
 
 ## 6. Checklist antes de previsualizar
 

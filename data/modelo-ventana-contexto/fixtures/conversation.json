@@ -1,0 +1,8 @@
+[
+  {"role": "user", "text": "agrega login con Google"},
+  {"role": "assistant", "text": "instala el SDK"},
+  {"role": "user", "text": "listo, ¿y el redirect?"},
+  {"role": "assistant", "text": "configura la consola"},
+  {"role": "user", "text": "me da 401"},
+  {"role": "assistant", "text": "revisa el scope"}
+]

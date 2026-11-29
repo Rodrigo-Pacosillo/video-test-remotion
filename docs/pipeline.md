@@ -39,6 +39,7 @@ Todo guion llega dividido en **módulos**: unidades autocontenidas (arranque, ex
 - Genera `storyboard.json` (formato en la sección 3) con los **visuales inferidos** marcados.
 - Muestra la lista de módulos con sus tiempos para confirmar que coinciden con el audio.
 - Presenta un resumen legible: por escena, **plantilla**, **elemento héroe**, **etiquetas** (≤ 6), qué se acerca con la cámara y qué es inferido.
+- `labels` se llena **solo con contenido** (marcas, tecnologías, números, ejemplos). Si una idea necesita un rótulo para entenderse, el storyboard debe proponer el **equivalente visual** (icono, color, textura, animación), no el texto.
 - **Espera aprobación o cambios.** No avances sin ella.
 
 ### Fase 4 — Implementación

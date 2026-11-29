@@ -8,12 +8,12 @@ type Item = {label: string; icon: IconName};
 
 type Props = {
   items: readonly Item[];
+  /** Progreso de instalación 0–1; puede sobrepasar 1 con un spring para el pop de entrada. */
   install: number;
-  pulse?: number;
 };
 
 /** Caja/paquete instalable; no es una ventana de terminal. */
-export const PackageBox: FC<Props> = ({items, install, pulse = 0}) => {
+export const PackageBox: FC<Props> = ({items, install}) => {
   const {u, orientation} = useLayout();
   const portrait = orientation === "portrait";
 
@@ -53,8 +53,8 @@ export const PackageBox: FC<Props> = ({items, install, pulse = 0}) => {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          opacity: install,
-          scale: 0.75 + 0.25 * install + pulse * 0.04,
+          opacity: Math.min(1, install),
+          scale: 0.7 + 0.3 * install,
         }}
       >
         <Icon name="download" size={u * 5} color={theme.colors.green} />

@@ -6,7 +6,13 @@ import {useLayout} from "../../layout";
 import models from "../../../data/recorrido-de-un-prompt/fixtures/models.json";
 import context from "../../../data/recorrido-de-un-prompt/fixtures/context.json";
 
-const ModelsGrid: FC = () => <GridTemplate items={models} showNames={false} />;
+const ModelsGrid: FC = () => {
+  const frame = useCurrentFrame();
+  // La voz dice "modelo" a los 9,1 s: el foco pasa de OpenAI a Anthropic.
+  const activeIndex = frame < 51 ? 0 : 1;
+
+  return <GridTemplate items={models} showNames={false} activeIndex={activeIndex} />;
+};
 
 const ContextWindow: FC = () => {
   const frame = useCurrentFrame();

@@ -17,6 +17,8 @@ Falla si encuentra:
 - Más de 6 etiquetas (horizontal) o 4 (vertical) por escena, o etiquetas de más de 3 palabras.
 - Tamaños de la escala por debajo del mínimo (p. ej. `label` < 3.5u, cualquier texto < 3u).
 
+El lint **no** detecta redundancia semántica: un rótulo de dos palabras puede seguir explicando lo que dice la voz. Eso se revisa a ojo en §2 (prueba de mudo y traducción).
+
 ### 1.2 Medición sobre stills
 
 1. Para **cada escena** y **cada orientación** (16:9 y 9:16), renderiza stills con `checkMode` activo (fondo liso `bg`, sin deriva de cámara) en **tres instantes**: 20 %, 50 % y 85 % de la duración de la escena, más un instante tras cada cambio de `camera.focus`.
@@ -48,6 +50,7 @@ Los números no detectan todo (solapes, textos cortados, composiciones raras). D
 1. **Abre las hojas de contacto** (o los stills) de ambas orientaciones. Si tu entorno no te deja ver imágenes, dilo y entrega las hojas al autor para revisión.
 2. Para **cada escena** responde sí/no:
    - ¿Se entiende en 3 segundos sin leer?
+   - ¿Ningún rótulo repite lo que dice la voz? **Prueba de mudo y traducción:** el cuadro se entiende sin audio y sin saber español; todo texto es nombre, número o contenido de ejemplo.
    - ¿Hay texto cortado, solapado, fuera de la zona segura o más pequeño que la escala?
    - ¿Algún componente con ancho explícito supera **72u en vertical** o **150u en horizontal**?
    - ¿El primer frame de cada beat tiene contenido, o el corte queda vacío?
@@ -62,6 +65,7 @@ Los números no detectan todo (solapes, textos cortados, composiciones raras). D
 ## 3. Checklist final
 
 - [ ] `npm run check` sin FAIL (WARN listados).
+- [ ] Prueba de mudo y traducción pasada: ningún rótulo explica; todo texto es nombre, número o contenido de ejemplo.
 - [ ] Stills del inicio de cada beat revisados en ambos formatos; ningún corte queda vacío.
 - [ ] Ningún componente con ancho explícito supera 72u en vertical ni 150u en horizontal.
 - [ ] Revisión visual hecha en 16:9 y en 9:16.

@@ -6,7 +6,7 @@ Se construye una vez y se reutiliza siempre. Antes de crear algo nuevo, revisa s
 
 1. **Props tipadas**, con valores por defecto y un comentario breve que explique cada prop.
 2. Usan `useLayout()`; **cero px fijos**: tamaños en `u` o porcentaje de la zona segura.
-3. **Todo texto pasa por `Text`** y solo con tokens de la escala (`display`, `title`, `label`, `caption`, `code`). Sin `fontSize` libre. El texto viene de props o de `data/`, nunca incrustado en imágenes.
+3. **Todo texto pasa por `Text`** y solo con tokens de la escala (`display`, `title`, `label`, `caption`, `code`). Sin `fontSize` libre. El texto viene de props o de `data/`, nunca incrustado en imágenes. Un `label` solo nombra un objeto o contenido; si repite la voz, no se usa y el componente debe verse bien sin él.
 4. **Los tamaños mínimos se imponen en el componente** (clamp): un `label` nunca baja de 3.5u, un logo nunca de 12u, el código nunca de 3u. Si no cabe, el componente acorta, pagina o avisa; no encoge.
 5. **Sin modo placeholder.** `CodeBlock` exige `code`, `Terminal` exige `lines`, `DiffView` exige hunks reales. No existe un "esqueleto" ni barras grises.
 6. **Animación solo desde el frame** (`useCurrentFrame` + `interpolate`/`spring`). Prohibidos CSS transitions/animations, `setTimeout`, `setInterval` y `Math.random` (usa `random(seed)` de Remotion).
@@ -29,7 +29,7 @@ Se construye una vez y se reutiliza siempre. Antes de crear algo nuevo, revisa s
 | `Node` | Superficie con ícono + etiqueta, con estados activo/atenuado |
 | `Connector` | Flecha o línea detrás del texto; termina en el borde; señal viajera opcional; etiqueta con fondo |
 | `Title` / `TitleCard` | Apertura de módulo o de escena |
-| `Logo` / `LogoGrid` / `NameChip` | Ejemplos de tecnologías, modelos y proveedores (`src/logos.ts`); `NameChip` si no hay logo oficial |
+| `Logo` / `LogoGrid` / `NameChip` | Ejemplos de tecnologías, modelos y proveedores (`src/logos.ts`); `NameChip` si no hay logo oficial. `LogoGrid` acepta `columns` y `sizeU` para cinturones de marcas |
 | `CodeBlock` | Código real con tokenizador, resaltado de líneas por tiempo, zoom a rango de líneas |
 | `Terminal` | Prompt con directorio/rama, comandos con tipeo natural determinista, salida real, cursor |
 | `PromptBar` | Barra de prompt; en vertical usa 3u para que el texto quepa en 74u |

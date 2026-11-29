@@ -1,0 +1,724 @@
+{
+  "videoId": "modelo-ventana-contexto",
+  "fps": 30,
+  "durationSeconds": 209.904,
+  "durationInFrames": 6297,
+  "module": "el-modelo",
+  "templateUsage": [
+    "Panel",
+    "Compare",
+    "Flow",
+    "Hub",
+    "Stack",
+    "Hero"
+  ],
+  "textPolicy": "Sin etiquetas en español. Solo se muestra texto cuando es contenido: nombres propios, tecnología, números y ejemplos (frase tokenizada, config.ts, v1/v3, A/B, X, mensajes de la conversación). Los conceptos se comunican con iconos, color, textura y animación para que el video sobreviva a una traducción.",
+  "scenes": [
+    {
+      "id": 1,
+      "start": 0,
+      "end": 19.8,
+      "template": "Panel + Grid + Hero",
+      "hero": "la frase que se parte en tokens",
+      "labels": [],
+      "beats": [
+        {
+          "start": 0,
+          "end": 11,
+          "template": "Panel",
+          "labels": []
+        },
+        {
+          "start": 11,
+          "end": 16.5,
+          "template": "Grid",
+          "labels": []
+        },
+        {
+          "start": 16.5,
+          "end": 19.8,
+          "template": "Hero",
+          "labels": []
+        }
+      ],
+      "fixtures": [
+        "fixtures/tokens.json"
+      ],
+      "camera": [
+        {
+          "t": 0,
+          "focus": [
+            "frase",
+            "bloques"
+          ]
+        },
+        {
+          "t": 11,
+          "focus": [
+            "tokenizadores"
+          ]
+        },
+        {
+          "t": 16.5,
+          "focus": [
+            "vara"
+          ]
+        }
+      ],
+      "highlights": [
+        {
+          "t": 3.76,
+          "anchor_word": "fragmentos",
+          "element": "bloques",
+          "reason": "dice 'lee fragmentos'"
+        },
+        {
+          "t": 8.52,
+          "anchor_word": "token",
+          "element": "contador",
+          "reason": "nombra el token"
+        },
+        {
+          "t": 11.22,
+          "anchor_word": "tokenizador",
+          "element": "tokenizadores",
+          "reason": "dice 'cada modelo tiene su propio tokenizador'"
+        },
+        {
+          "t": 16.44,
+          "anchor_word": "vara",
+          "element": "vara",
+          "reason": "dice 'la vara con la que se mide'"
+        }
+      ],
+      "inferred_visuals": []
+    },
+    {
+      "id": 2,
+      "start": 19.8,
+      "end": 44.38,
+      "template": "Stack",
+      "hero": "ventana de contexto que se llena",
+      "labels": [],
+      "beats": [
+        {
+          "start": 19.8,
+          "end": 28.1,
+          "template": "Stack",
+          "labels": []
+        },
+        {
+          "start": 28.1,
+          "end": 33.1,
+          "template": "Stack",
+          "labels": []
+        },
+        {
+          "start": 33.1,
+          "end": 41.1,
+          "template": "Stack",
+          "labels": []
+        },
+        {
+          "start": 41.1,
+          "end": 44.38,
+          "template": "Stack",
+          "labels": []
+        }
+      ],
+      "fixtures": [],
+      "camera": [
+        {
+          "t": 19.8,
+          "focus": [
+            "ventana"
+          ]
+        },
+        {
+          "t": 33.1,
+          "focus": [
+            "ventana",
+            "pantalla"
+          ]
+        }
+      ],
+      "highlights": [
+        {
+          "t": 20.92,
+          "anchor_word": "ventana",
+          "element": "ventana",
+          "reason": "nombra la ventana de contexto"
+        },
+        {
+          "t": 26.86,
+          "anchor_word": "mandas",
+          "element": "bloques verdes",
+          "reason": "dice 'lo que tú le mandas'"
+        },
+        {
+          "t": 27.96,
+          "anchor_word": "genera",
+          "element": "bloques naranjas",
+          "reason": "dice 'lo que él genera'"
+        },
+        {
+          "t": 34.22,
+          "anchor_word": "razonamiento",
+          "element": "bloques punteados",
+          "reason": "nombra el razonamiento invisible"
+        },
+        {
+          "t": 41.36,
+          "anchor_word": "tope",
+          "element": "tope de salida",
+          "reason": "dice 'la salida tiene su propio tope'"
+        }
+      ],
+      "inferred_visuals": []
+    },
+    {
+      "id": 3,
+      "start": 44.38,
+      "end": 62.82,
+      "template": "Flow",
+      "hero": "el vaso del modelo que se llena y se vacía",
+      "labels": [],
+      "beats": [
+        {
+          "start": 44.38,
+          "end": 50,
+          "template": "Flow",
+          "labels": []
+        },
+        {
+          "start": 50,
+          "end": 55.5,
+          "template": "Flow",
+          "labels": []
+        },
+        {
+          "start": 55.5,
+          "end": 59.5,
+          "template": "Flow",
+          "labels": []
+        },
+        {
+          "start": 59.5,
+          "end": 62.82,
+          "template": "Hero",
+          "labels": []
+        }
+      ],
+      "fixtures": [
+        "fixtures/conversation.json"
+      ],
+      "camera": [
+        {
+          "t": 44.38,
+          "focus": [
+            "pila",
+            "modelo"
+          ]
+        },
+        {
+          "t": 59.5,
+          "focus": [
+            "modelo"
+          ]
+        }
+      ],
+      "highlights": [
+        {
+          "t": 45.96,
+          "anchor_word": "recuerda",
+          "element": "vaso vacío",
+          "reason": "dice 'no recuerda nada'"
+        },
+        {
+          "t": 53.36,
+          "anchor_word": "mensaje",
+          "element": "pila completa",
+          "reason": "dice 'desde el primer mensaje'"
+        },
+        {
+          "t": 60.48,
+          "anchor_word": "vacío",
+          "element": "vaso vacío",
+          "reason": "dice 'queda igual de vacío'"
+        }
+      ],
+      "inferred_visuals": []
+    },
+    {
+      "id": 4,
+      "start": 62.82,
+      "end": 109.74,
+      "template": "Compare + Panel",
+      "hero": "costo que crece con el historial",
+      "labels": [],
+      "beats": [
+        {
+          "start": 62.82,
+          "end": 74.5,
+          "template": "Panel",
+          "labels": []
+        },
+        {
+          "start": 74.5,
+          "end": 88.4,
+          "template": "Panel",
+          "labels": []
+        },
+        {
+          "start": 88.4,
+          "end": 99.8,
+          "template": "Compare",
+          "labels": []
+        },
+        {
+          "start": 99.8,
+          "end": 109.74,
+          "template": "Compare",
+          "labels": []
+        }
+      ],
+      "fixtures": [],
+      "camera": [
+        {
+          "t": 62.82,
+          "focus": [
+            "barras de costo"
+          ]
+        },
+        {
+          "t": 74.5,
+          "focus": [
+            "caché"
+          ]
+        },
+        {
+          "t": 88.4,
+          "focus": [
+            "triángulos"
+          ]
+        },
+        {
+          "t": 99.8,
+          "focus": [
+            "una larga",
+            "diez cortas"
+          ]
+        }
+      ],
+      "highlights": [
+        {
+          "t": 65.6,
+          "anchor_word": "cobrar",
+          "element": "barras",
+          "reason": "dice 'todo se vuelve a cobrar'"
+        },
+        {
+          "t": 77,
+          "anchor_word": "caché",
+          "element": "bloques azules",
+          "reason": "nombra el caché de prompt"
+        },
+        {
+          "t": 85.72,
+          "anchor_word": "cambias",
+          "element": "inicio editado",
+          "reason": "dice 'si cambias algo al principio'"
+        },
+        {
+          "t": 91.18,
+          "anchor_word": "lineal",
+          "element": "triángulos",
+          "reason": "dice 'no crece de forma lineal'"
+        },
+        {
+          "t": 95.34,
+          "anchor_word": "cuarenta",
+          "element": "40 mensajes",
+          "reason": "nombra los cuarenta mensajes"
+        },
+        {
+          "t": 104.06,
+          "anchor_word": "diez",
+          "element": "10 cortas",
+          "reason": "dice 'diez tareas cortas'"
+        }
+      ],
+      "inferred_visuals": []
+    },
+    {
+      "id": 5,
+      "start": 109.74,
+      "end": 119.76,
+      "template": "Panel",
+      "hero": "curva de calidad contra llenado",
+      "labels": [],
+      "beats": [
+        {
+          "start": 109.74,
+          "end": 114.5,
+          "template": "Panel",
+          "labels": []
+        },
+        {
+          "start": 114.5,
+          "end": 119.76,
+          "template": "Panel",
+          "labels": []
+        }
+      ],
+      "fixtures": [],
+      "camera": [
+        {
+          "t": 109.74,
+          "focus": [
+            "curva",
+            "ventana"
+          ]
+        }
+      ],
+      "highlights": [
+        {
+          "t": 112.54,
+          "anchor_word": "degrada",
+          "element": "curva",
+          "reason": "dice 'se degrada antes de llenarse'"
+        },
+        {
+          "t": 115.42,
+          "anchor_word": "quepa",
+          "element": "aún cabe",
+          "reason": "dice 'que algo quepa no significa'"
+        }
+      ],
+      "inferred_visuals": []
+    },
+    {
+      "id": 6,
+      "start": 119.76,
+      "end": 145.12,
+      "template": "Hub",
+      "hero": "atención repartida que se vuelve niebla",
+      "labels": [
+        "200k"
+      ],
+      "beats": [
+        {
+          "start": 119.76,
+          "end": 127.9,
+          "template": "Hub",
+          "labels": []
+        },
+        {
+          "start": 127.9,
+          "end": 139.3,
+          "template": "Hub",
+          "labels": []
+        },
+        {
+          "start": 139.3,
+          "end": 145.12,
+          "template": "Title",
+          "labels": []
+        }
+      ],
+      "fixtures": [],
+      "camera": [
+        {
+          "t": 119.76,
+          "focus": [
+            "token central"
+          ]
+        },
+        {
+          "t": 127.9,
+          "focus": [
+            "campo denso"
+          ]
+        }
+      ],
+      "highlights": [
+        {
+          "t": 121.42,
+          "anchor_word": "atención",
+          "element": "líneas",
+          "reason": "nombra la atención"
+        },
+        {
+          "t": 127.92,
+          "anchor_word": "doscientos",
+          "element": "200 000",
+          "reason": "dice 'doscientos mil tokens'"
+        },
+        {
+          "t": 139.26,
+          "anchor_word": "diluye",
+          "element": "frase",
+          "reason": "dice 'la señal se diluye'"
+        }
+      ],
+      "inferred_visuals": []
+    },
+    {
+      "id": 7,
+      "start": 145.12,
+      "end": 166.64,
+      "template": "Panel",
+      "hero": "curva en U sobre la ventana",
+      "labels": [],
+      "beats": [
+        {
+          "start": 145.12,
+          "end": 149.2,
+          "template": "Panel",
+          "labels": []
+        },
+        {
+          "start": 149.2,
+          "end": 151.54,
+          "template": "Panel",
+          "labels": []
+        },
+        {
+          "start": 151.54,
+          "end": 158.82,
+          "template": "Panel",
+          "labels": []
+        },
+        {
+          "start": 158.82,
+          "end": 160.72,
+          "template": "Panel",
+          "labels": []
+        },
+        {
+          "start": 160.72,
+          "end": 166.64,
+          "template": "Panel",
+          "labels": []
+        }
+      ],
+      "fixtures": [],
+      "camera": [
+        {
+          "t": 145.12,
+          "focus": [
+            "curva",
+            "ventana"
+          ]
+        }
+      ],
+      "highlights": [
+        {
+          "t": 149.2,
+          "anchor_word": "ancla",
+          "element": "inicio",
+          "reason": "dice 'el inicio funciona como ancla'"
+        },
+        {
+          "t": 151.54,
+          "anchor_word": "inmediato",
+          "element": "final",
+          "reason": "dice 'el final es lo más inmediato'"
+        },
+        {
+          "t": 158.82,
+          "anchor_word": "débil",
+          "element": "medio",
+          "reason": "dice 'es la zona más débil'"
+        },
+        {
+          "t": 160.72,
+          "anchor_word": "recientes",
+          "element": "curva plana",
+          "reason": "dice 'los modelos recientes sufren menos'"
+        }
+      ],
+      "inferred_visuals": []
+    },
+    {
+      "id": 8,
+      "start": 166.64,
+      "end": 191.98,
+      "template": "Compare",
+      "hero": "obsoleto camuflado entre bloques válidos",
+      "labels": [
+        "config.ts",
+        "v1",
+        "v3",
+        "A",
+        "B",
+        "X"
+      ],
+      "beats": [
+        {
+          "start": 166.64,
+          "end": 176.2,
+          "template": "Compare",
+          "labels": []
+        },
+        {
+          "start": 176.2,
+          "end": 186.5,
+          "template": "Panel",
+          "labels": []
+        },
+        {
+          "start": 186.5,
+          "end": 191.98,
+          "template": "Compare",
+          "labels": []
+        }
+      ],
+      "fixtures": [],
+      "camera": [
+        {
+          "t": 166.64,
+          "focus": [
+            "distractor",
+            "obsoleto"
+          ]
+        },
+        {
+          "t": 176.2,
+          "focus": [
+            "ejemplos"
+          ]
+        },
+        {
+          "t": 186.5,
+          "focus": [
+            "lupa"
+          ]
+        }
+      ],
+      "highlights": [
+        {
+          "t": 172.68,
+          "anchor_word": "obsoleto",
+          "element": "obsoleto",
+          "reason": "dice 'el problema es lo obsoleto'"
+        },
+        {
+          "t": 176.16,
+          "anchor_word": "distractor",
+          "element": "distractor",
+          "reason": "nombra el distractor"
+        },
+        {
+          "t": 179.54,
+          "anchor_word": "versiones",
+          "element": "v1/v3",
+          "reason": "dice 'versiones anteriores de un archivo'"
+        },
+        {
+          "t": 181.66,
+          "anchor_word": "decisiones",
+          "element": "opción A/B",
+          "reason": "dice 'decisiones que ya revertiste'"
+        },
+        {
+          "t": 183.46,
+          "anchor_word": "restricciones",
+          "element": "restricción X",
+          "reason": "dice 'restricciones que ya no aplican'"
+        },
+        {
+          "t": 189.92,
+          "anchor_word": "fiable",
+          "element": "lupa",
+          "reason": "dice 'no puede distinguir de forma fiable'"
+        }
+      ],
+      "inferred_visuals": []
+    },
+    {
+      "id": 9,
+      "start": 191.98,
+      "end": 209.904,
+      "template": "Compare + Hero",
+      "hero": "balanza señal / lastre",
+      "labels": [
+        "1"
+      ],
+      "beats": [
+        {
+          "start": 191.98,
+          "end": 196.48,
+          "template": "Title",
+          "labels": []
+        },
+        {
+          "start": 196.48,
+          "end": 200.05,
+          "template": "Stack",
+          "labels": []
+        },
+        {
+          "start": 200.05,
+          "end": 204.48,
+          "template": "Compare",
+          "labels": []
+        },
+        {
+          "start": 204.48,
+          "end": 209.904,
+          "template": "Compare",
+          "labels": []
+        }
+      ],
+      "fixtures": [],
+      "camera": [
+        {
+          "t": 191.98,
+          "focus": [
+            "frase tachada"
+          ]
+        },
+        {
+          "t": 196.48,
+          "focus": [
+            "ventana"
+          ]
+        },
+        {
+          "t": 204.48,
+          "focus": [
+            "balanza"
+          ]
+        }
+      ],
+      "highlights": [
+        {
+          "t": 193.48,
+          "anchor_word": "tema",
+          "element": "frase tachada",
+          "reason": "descarta 'un tema por conversación'"
+        },
+        {
+          "t": 196.8,
+          "anchor_word": "útil",
+          "element": "ventana",
+          "reason": "dice 'lo presente debe ser útil'"
+        },
+        {
+          "t": 200.12,
+          "anchor_word": "depende",
+          "element": "corte",
+          "reason": "dice 'si lo nuevo depende de lo anterior'"
+        },
+        {
+          "t": 206.86,
+          "anchor_word": "señal",
+          "element": "balanza",
+          "reason": "dice 'deja de ser señal'"
+        }
+      ],
+      "inferred_visuals": []
+    }
+  ]
+}

@@ -7,7 +7,7 @@ Prioridad cuando dos reglas chocan: honestidad de los datos > audio > storyboard
 ## 1. Objetivo
 
 - Producir la **parte visual** de videos explicativos sobre programación, IA y ciberseguridad. El autor graba el audio (sin cámara); tú haces todo lo que se ve.
-- El video es **visual primero**: casi todo debe entenderse *mirando* (diagramas, código real, terminal, logos, acciones animadas), no leyendo. El texto en pantalla es el mínimo necesario.
+- El video es **visual primero**: casi todo debe entenderse *mirando* (diagramas, código real, terminal, logos, acciones animadas), no leyendo. **El texto en pantalla es contenido, no explicación**: si repite lo que dice la voz, se elimina y se resuelve con un equivalente visual.
 - Una sola fuente (guion, audio, storyboard, escenas) → dos salidas:
   - **YouTube**: horizontal 16:9, 1920×1080.
   - **TikTok y similares**: clips verticales 9:16, 1080×1920, uno por módulo del guion.
@@ -29,6 +29,7 @@ Prioridad cuando dos reglas chocan: honestidad de los datos > audio > storyboard
 9. **Sin red al renderizar.** Logos, imágenes y fuentes se guardan en `public/` y se versionan.
 10. **No inventes datos técnicos.** Lo no verificado se marca `verified: false` o se pregunta.
 11. **No digas "listo" sin verificar.** Ejecuta `docs/verificacion.md`: script automático + revisión visual de stills de ambos formatos.
+12. **Prueba de traducción.** Si el cuadro deja de entenderse al silenciar la voz y traducir el video, el texto o el visual están mal. Ningún rótulo explica ni repite la narración: solo se muestra contenido (marca, tecnología, concepto técnico, número o ejemplo) y el resto se comunica con iconos, color, textura y animación.
 
 ## 3. Reglas visuales críticas (resumen; detalle y motivos en `docs/design-system.md`)
 
@@ -42,7 +43,7 @@ Prioridad cuando dos reglas chocan: honestidad de los datos > audio > storyboard
 | Centrado | centro del contenido a ±8 % (horizontal) y ±10 % (vertical) del centro de la zona segura |
 | Bordes | nada a menos de 4u del borde de la zona segura; nada cortado por el cuadro |
 | Elementos principales a la vez | máx. 6 en horizontal, máx. 4 en vertical |
-| Texto en pantalla | etiquetas de 1–3 palabras, sin frases; máx. 6 (horizontal) / 4 (vertical) por escena |
+| Texto en pantalla | **solo contenido**: marca, tecnología, concepto técnico, número (`≈`) o ejemplo (prompt, mensaje, archivo, código). Nunca rótulos que repitan la voz; máx. 6 (horizontal) / 4 (vertical) por escena |
 | Conectores | siempre detrás del texto, terminan en el borde del nodo, etiquetas con fondo propio |
 | Contraste | texto principal ≥ 7:1, secundario ≥ 4.5:1; superficies distinguibles del fondo (relleno y borde) |
 | Foco | un solo elemento con brillo; el resto atenuado |
@@ -68,6 +69,7 @@ Zonas seguras iniciales: horizontal 5 % en todos los lados; vertical arriba 10 %
 | Instalar o preparar el proyecto (solo si falta algo) | `docs/setup.md` |
 | Cualquier fase | `docs/pipeline.md` |
 | Proponer un storyboard o programar una escena | `docs/design-system.md`, `docs/formatos-16x9-9x16.md`, `docs/plantillas-escena.md`, `docs/ejemplos-visuales.md` y `LECCIONES.md` |
+| Escribir cualquier texto en pantalla | `docs/design-system.md` (sección 3) |
 | Crear o modificar componentes | `docs/componentes.md` |
 | Dar algo por terminado | `docs/verificacion.md` |
 | Si el autor menciona traducción o doblaje | `docs/futuro-traduccion.md` |

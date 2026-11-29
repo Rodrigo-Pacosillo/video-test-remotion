@@ -1,0 +1,16 @@
+[
+  {
+    "id": "recorrido-de-un-prompt",
+    "title": "El recorrido de un prompt",
+    "start": 0,
+    "end": 103.9,
+    "clip": true
+  },
+  {
+    "id": "el-modelo",
+    "title": "El modelo: la ventana de contexto",
+    "start": 103.9,
+    "end": 313.8,
+    "clip": true
+  }
+]

@@ -45,6 +45,8 @@ export const useLayout = () => {
 
 Todas respetan: texto con escala fija, logos 14–18u, ≤ 6 (horizontal) / ≤ 4 (vertical) elementos principales, zona segura.
 
+Las etiquetas de plantilla son **opcionales y solo para contenido**; ninguna plantilla puede depender de un rótulo para entenderse (`design-system.md` §3).
+
 ### T0 · `Title` — apertura de módulo
 - **Uso:** primera escena de un módulo o cambio de tema. Un ícono o logo héroe + 2–4 palabras.
 - **Horizontal:** ícono 20u sobre el título `display`, centrado.
@@ -106,8 +108,10 @@ Todas respetan: texto con escala fija, logos 14–18u, ≤ 6 (horizontal) / ≤ 
 
 ### T10 · `ToolBelt` — herramientas de un harness
 - **Uso:** presentar las herramientas que un harness presta al modelo.
-- **Horizontal:** harness de 60u arriba; tres herramientas de 36u en una fila con separadores.
-- **Vertical:** harness y herramientas de **72u** en columna.
+- **Horizontal:** cinturón de 4 marcas (logos de 16u con nombre) o harness de 60u; tres herramientas de 36u en fila con separadores.
+- **Vertical:** marcas en **2×2** o harness de 72u; herramientas de **72u** en columna.
+- **Marcas:** cuando el beat anterior ya mostró el concepto de harness, usa 4 logos reales (Claude Code, Cursor, OpenCode, Codex CLI) en lugar de repetir el nodo de texto.
+- **Herramientas:** con `activeTool` se encienden una por una al ritmo de la voz; no todas a la vez.
 - **Diferencia con `Hub`:** aquí las herramientas forman un cinturón/fila, no satélites alrededor de un centro.
 
 ### T11 · `Tree` — un padre y varios hijos

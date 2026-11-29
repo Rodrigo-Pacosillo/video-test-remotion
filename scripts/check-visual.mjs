@@ -14,7 +14,7 @@ const COMPOSITIONS = [
   {id: `${videoId}-9x16`, orientation: "portrait"},
 ];
 
-const SCENES = [
+const DEFAULT_SCENES = [
   {id: 1, start: 0, end: 222},
   {id: 2, start: 222, end: 555},
   {id: 3, start: 555, end: 1170},
@@ -24,6 +24,21 @@ const SCENES = [
   {id: 7, start: 2430, end: 2706},
   {id: 8, start: 2706, end: 3117},
 ];
+
+/** Si el video tiene storyboard, los cortes salen de ahí (en segundos → frames). */
+const loadScenes = (id) => {
+  const storyboardPath = join(root, "data", id, "storyboard.json");
+  if (!existsSync(storyboardPath)) return DEFAULT_SCENES;
+  const data = JSON.parse(readFileSync(storyboardPath, "utf8"));
+  const fps = data.fps ?? 30;
+  return data.scenes.map((scene) => ({
+    id: scene.id,
+    start: Math.round(scene.start * fps),
+    end: Math.round(scene.end * fps),
+  }));
+};
+
+const SCENES = loadScenes(videoId);
 
 const SAFE = {
   landscape: {top: 0.05, bottom: 0.05, left: 0.05, right: 0.05},
@@ -66,6 +81,7 @@ const staticLint = () => {
     ...walk(join(root, "src", "scenes")),
     ...walk(join(root, "src", "templates")),
     ...walk(join(root, "src", "components", "core")),
+    ...walk(join(root, "src", "components", "modelo")),
   ];
   const violations = [];
   for (const file of files) {

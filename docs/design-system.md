@@ -74,14 +74,67 @@ El fallo típico es colocar todo en su posición final y dejar los primeros segu
 4. Resultado: empieza cerca del primer elemento (llena el cuadro) y se aleja a medida que se suman los demás. Para mostrar un detalle (líneas de un diff, un campo de JSON), la cámara **hace zoom** en vez de dejar un panel pequeño en el centro.
 5. Deriva lenta opcional de ≤ 4 % de escala durante la escena para dar vida; nunca debe romper la regla de llenado.
 
-## 3. Texto en pantalla
+## 3. Texto en pantalla: contenido, no explicación
 
-- El texto es **etiqueta**, no explicación. La explicación la da la voz.
-- Etiquetas de 1–3 palabras, preferentemente sustantivos o verbos cortos. Sin frases ni oraciones.
-- Máximo **6 etiquetas** por escena en horizontal y **4** en vertical.
-- Título de escena opcional, máx. 3 palabras.
+El texto es **contenido**, no una leyenda del diagrama. Si una palabra repite lo que la voz está diciendo, sobra: se elimina y se resuelve con un equivalente visual. El video debe seguir teniendo sentido **silenciado y traducido**.
+
+### 3.1 Qué se permite
+
+| Categoría | Ejemplos | Por qué |
+|---|---|---|
+| Nombre propio o marca | `GPT`, `Claude`, `Llama`, `config.ts` | Se lee igual en cualquier idioma |
+| Tecnología o concepto técnico global | `tokens`, `MCP`, `HTTP 401` | Término que el espectador ya conoce |
+| Número | `≈7`, `20`, `200k` | Lenguaje universal; `≈` reemplaza a "ilustrativo" |
+| Contenido de ejemplo | prompt, mensaje de chat, nombre de archivo, código, JSON | Es el objeto que se muestra, no una explicación |
+
+Máximo **6 etiquetas** por escena en horizontal y **4** en vertical. Un título de escena, si existe, va en `title` y también es contenido o un concepto técnico.
+
 - Todo texto pasa por el componente `Text` (escala fija) y proviene de props o de `data/` (para poder traducirlo; ver `futuro-traduccion.md`).
-- Excepción: el contenido de código, terminal, diff o JSON es visual y se muestra real, pero con pocas líneas y legible (ver `ejemplos-visuales.md`).
+
+### 3.2 Qué se prohíbe
+
+- Rótulos que nombran lo que el diagrama ya muestra: `ventana de contexto`, `lo que mandas`, `se paga de nuevo`, `tú ves`, `zona débil`.
+- Leyendas de color o textura ("verde = usuario") y ejes con palabras (`calidad`, `contexto usado`).
+- Notas al pie que explican la escena (`una de varias causas`, `no de forma fiable`).
+- La palabra `ilustrativo`: se sustituye por `≈` delante de la cifra.
+
+### 3.3 Procedimiento (4 pasos)
+
+1. ¿La voz dice eso en ese instante? → **fuera**.
+2. ¿Hay un objeto, acción o estado que lo represente? → **icono, color, textura o animación**.
+3. ¿Es nombre, número o contenido de ejemplo? → **se queda**.
+4. ¿Sigue sin entenderse? → **se rediseña el visual**; no se agrega un rótulo.
+
+### 3.4 Sustituciones que ya funcionaron
+
+| Concepto | Equivalente visual |
+|---|---|
+| ventana de contexto | contenedor con borde que se llena |
+| lo que manda el usuario / lo que genera el modelo | bloques verdes / naranjas entrando y saliendo |
+| razonamiento invisible | bloques punteados + ojo tachado |
+| "tú ves" | icono de persona + ojo junto a la pantalla |
+| tope de salida | línea roja con corchete de límite |
+| el modelo | caja con icono de chip y un vaso que se llena y se vacía |
+| se paga en cada turno | billetes/monedas que aparecen por turno |
+| caché | azul encogido + moneda fraccionada |
+| expira / cambias el inicio | reloj que corre / lápiz sobre el primer bloque |
+| cabe pero rinde peor | check verde vs. flecha ámbar |
+| atención diluida | líneas que se adelgazan hasta niebla |
+| inicio / medio / final | ancla, zona atenuada, flecha a la siguiente palabra |
+| obsoleto camuflado | rayas rojas sobre bloques válidos + lupa que duda |
+| señal / lastre | chispa que brilla vs. peso que hunde |
+
+### 3.5 Vocabulario de textura
+
+- **Punteado** = ocupa espacio pero no se ve (razonamiento).
+- **Rayas** = contenido viejo u obsoleto.
+- **Brillo** = señal útil.
+- **Color**: el mismo color significa lo mismo en todo el video (ver §4).
+
+### 3.6 Excepciones
+
+- Código, terminal, diff, JSON y árbol de archivos: contenido real, con pocas líneas y legible (ver `ejemplos-visuales.md`).
+- Mensajes de ejemplo: pueden estar en español si son plausibles como mensaje real.
 - Subtítulos: **desactivados por defecto**. Si el autor los activa para un video, van en la zona segura inferior, con resaltado palabra a palabra y respetando la escala (`remotion-captions`).
 
 ## 4. Color, superficies y contraste

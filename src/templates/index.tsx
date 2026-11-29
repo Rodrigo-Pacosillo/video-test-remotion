@@ -182,12 +182,23 @@ export const BoundaryTemplate: FC<{left: NodeSpec; center: NodeSpec; right: Node
   );
 };
 
-export const ToolBeltTemplate: FC<{center: NodeSpec; tools: readonly NodeSpec[]}> = ({center, tools}) => {
+export const ToolBeltTemplate: FC<{
+  center?: NodeSpec;
+  brands?: readonly LogoItem[];
+  tools: readonly NodeSpec[];
+  activeTool?: string | null;
+}> = ({center, brands, tools, activeTool = null}) => {
   const {u, orientation} = useLayout();
   const vertical = orientation === "portrait";
   return (
     <div style={{width: "100%", height: "100%", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", gap: u * 4}}>
-      <Node label={center.label} icon={center.icon} active heightU={18} iconU={7} widthU={vertical ? 72 : 60} />
+      {brands ? (
+        <div style={{width: vertical ? u * 72 : "100%", display: "flex", justifyContent: "center"}}>
+          <LogoGrid items={brands} columns={vertical ? 2 : 4} sizeU={16} showNames />
+        </div>
+      ) : center ? (
+        <Node label={center.label} icon={center.icon} active heightU={18} iconU={7} widthU={vertical ? 72 : 60} />
+      ) : null}
       <div
         style={{
           display: "flex",
@@ -199,7 +210,16 @@ export const ToolBeltTemplate: FC<{center: NodeSpec; tools: readonly NodeSpec[]}
         }}
       >
         {tools.map((tool) => (
-          <Node key={tool.id} label={tool.label} icon={tool.icon} dim heightU={vertical ? 12 : 16} iconU={5} widthU={vertical ? 72 : 36} />
+          <Node
+            key={tool.id}
+            label={tool.label}
+            icon={tool.icon}
+            active={activeTool === tool.id}
+            dim={activeTool !== tool.id}
+            heightU={vertical ? 12 : 16}
+            iconU={5}
+            widthU={vertical ? 72 : 36}
+          />
         ))}
       </div>
     </div>
